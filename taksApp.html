@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="taskApp.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+
+<body class="container-fluid">
+
+    <!-- Navbar -->
+    <nav class="navbar md:navbar-expand bg-1 fg-2">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Taskly</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarText"
+                aria-controls="navbarText" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="navbarText" aria-labelledby="navbarTextLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarTextLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body">
+                    <ul class="navbar-nav me-auto mb-2 md:mb-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Board</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Calender</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Team</a>
+                        </li>
+                    </ul>
+                    <span class="navbar-text">
+
+                        <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog"
+                            data-bs-target="#slideDownDialog">
+                            + New task
+                        </button>
+
+                        <dialog class="dialog dialog-slide-down" id="slideDownDialog"
+                            aria-labelledby="slideDownDialogLabel">
+                            <form id="addTaskForm" class="needs-validation" novalidate>
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title fs-5" id="addtaskLabel">New Task</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+
+                                <div class="dialog-body text-start">
+
+                                    <div class="mb-3">
+                                        <label for="taskTitle" class="form-label">Task Title</label>
+                                        <input type="text" class="form-control" id="taskTitle"
+                                            placeholder="What needs to be done?" required>
+                                        <div class="invalid-feedback">Please enter a task title.</div>
+                                    </div>
+
+
+                                    <div class="mb-3">
+                                        <label for="taskDesc" class="form-label">Notes</label>
+                                        <textarea class="form-control" id="taskDesc" rows="3"></textarea>
+                                    </div>
+
+
+                                    <div class="flex-column g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label for="taskPriority" class="form-label">List</label>
+                                            <select class="form-select" id="taskPriority">
+                                                <option value="Done">Done</option>
+                                                <option value="To-do" selected>To do</option>
+                                                <option value="In-progress">In progress</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="taskDueDate" class="form-label">Due Date</label>
+                                            <input type="date" class="form-control" id="taskDueDate">
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-field">
+                                        <label for="priority">Priority</label>
+
+                                        <div class="btn-group" id="priority" role="group"
+                                            aria-label="Basic radio toggle button group">
+                                            <label class="btn-check btn-outline theme-success">
+                                                <input type="radio" name="btnradio" autocomplete="off" checked>
+                                                Low
+                                            </label>
+                                            <label class="btn-check btn-outline theme-warning">
+                                                <input type="radio" name="btnradio" autocomplete="off">
+                                                Medium
+                                            </label>
+                                            <label class="btn-check btn-outline theme-danger">
+                                                <input type="radio" name="btnradio" autocomplete="off">
+                                                High
+                                            </label>
+                                        </div>
+
+                                    </div><br>
+
+                                    <div class="form-field">
+                                        <input type="checkbox" id="checkDisabled" class="check" />
+                                        <label for="checkDisabled">Remind me the day before</label>
+                                    </div>
+
+                                </div>
+
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-close-dialog>Cancel</button>
+                                    <button type="submit" class="btn-solid theme-primary">Add Task</button>
+                                </div>
+
+                            </form>
+                        </dialog>
+
+
+                    </span>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+
+
+
+
+    <h2 class="ms-10 me-10" style="color: black;">Website Launch</h2>
+    <small class="ms-10 me-10">8 Tasks acrosss 3 Lists</small>
+    <div class="row row-cols-1 ms-10 me-10 mb-10 md:row-cols-3 g-4" id="three-container">
+        <div class="col">
+            <div class="card upper" style="background-color: white;">
+                <div class="card-body">
+                    <h2 class="card-title">3</h2>
+                    <p class="card-text">To Do</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card upper" style="background-color: white;">
+                <div class="card-body">
+                    <h2 class="card-title">2</h2>
+                    <p class="card-text">In Progress</p>
+
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card upper" style="background-color: white;">
+                <div class="card-body">
+                    <h2 class="card-title" style="text-align: center;">3</h2>
+                    <p class="card-text">Done</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="d-flex flex-column md:flex-row mb-3 me-8" id="list-of-items">
+        <div class="p-2 mb-5">
+            
+                <h2>To Do <span class="badge theme-secondary">3</span></h2>
+            
+            <div class="row row-cols-1 md:row-cols-1 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Write the Homepage Copy <span
+                                    class="badge theme-danger">High</span></h4>
+                            <p class="card-text">Draft the hero page and three features</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#Dialog1">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="Dialog1" aria-labelledby="DialogLabel1">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="DialogLabel1">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Pick a color pallete <span
+                                    class="badge theme-warning">Medium</span></h4>
+                            <p class="card-text">Choose 1 brand color and 2 neutrals.</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#Dialog2">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="Dialog2" aria-labelledby="DialogLabel2">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="DialogLabel2">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Collect logo files <span class="badge theme-success">Low</span>
+                            </h4>
+                            <p class="card-text">Ask the client for SGV and PNG version</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog1">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="Dialog3" aria-labelledby="DialogLabel3">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="DialogLabel3">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="p-2 mb-5">
+            
+                <h2>In progress <span class="badge theme-secondary">2</span></h2>
+                
+
+            <div class="row row-cols-1 md:row-cols-1 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Build the Navbar <span class="badge theme-danger">High</span>
+                            </h4>
+                            <p class="card-text">Brand three links and a button</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+
+
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog1">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="exampleDialog1" aria-labelledby="exampleDialogLabel">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="exampleDialogLabel1">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Design the pricing cards <span
+                                    class="badge theme-warning">Medium</span></h4>
+                            <p class="card-text">Three plans side by side.</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog2">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="exampleDialog2" aria-labelledby="exampleDialogLabel2">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="exampleDialogLabel2">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <div class="p-2 mb-5">
+            <h2>Done <span class="badge theme-success">3</span></h2>
+            <div class="row row-cols-1 md:row-cols-1 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Set up the project folder <span
+                                    class="badge theme-success">Low</span></h4>
+                            <p class="card-text">index.html css and assets</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog3">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="exampleDialog3" aria-labelledby="exampleDialogLabel3">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="exampleDialogLabel3">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Add Bootstrap from the CDN <span
+                                    class="badge theme-success">Low</span></h4>
+                            <p class="card-text">CSS link in the head</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog1">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="Dialog5" aria-labelledby="DialogLabel5">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="DialogLabel5">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title lower">Sketch the page on paper <span
+                                    class="badge theme-warning">Medium</span></h4>
+                            <p class="card-text">One wireframe for desktop.</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="fg-2">Due Dec 22</small>
+                            <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
+                                data-bs-target="#exampleDialog1">
+                                Delete
+                            </button>
+
+                            <dialog class="dialog" id="Dialog6" aria-labelledby="DialogLabel6">
+                                <div class="dialog-header">
+                                    <h1 class="dialog-title" id="DialogLabel6">Delete Task?</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="dialog-body">
+                                    <p>Your task will be removed from the board</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <button type="button" class="btn-solid theme-secondary"
+                                        data-bs-dismiss="dialog">Keep it</button>
+                                    <button type="button" class="btn-solid theme-danger">Delete</button>
+                                </div>
+                            </dialog>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous">
+    </script>
+</body>
+
+</html>

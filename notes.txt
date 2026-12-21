@@ -1,0 +1,9 @@
+TASKLY NOTES
+CSS:  https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css
+JS:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js  (end of body; modals and menu work with data-bs-* attributes only)
+--taskly-brand #4F46E5 | --taskly-bg #F4F5FA | --taskly-radius 14px
+Button hover #4338CA | active #3730A3
+Priority badges: High = danger, Medium = warning, Low = success
+Tasks: To do: Write the homepage copy (High, Dec 22) / Pick a colour palette (Medium, Dec 23) / Collect logo files (Low, Dec 26)
+In progress: Build the navbar (High, Dec 20) / Design the pricing cards (Medium, Dec 21)
+Done: Set up the project folder (Low, Dec 17) / Add Bootstrap from the CDN (Low, Dec 17) / Sketch the page on paper (Medium, Dec 16)

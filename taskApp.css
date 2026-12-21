@@ -1,0 +1,63 @@
+html {
+  color-scheme: light !important;
+}
+
+body {
+  background-color: #F4F5FA;
+  color: black;
+}
+
+nav {
+  background-color: white;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.p-2 {
+  max-width: 31%;
+  margin-left: 2rem;
+}
+.p-2 h2 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card {
+  background-color: white;
+  border: none;
+}
+.card .card-body .lower {
+  display: flex;
+  justify-content: space-between;
+}
+.card .card-footer {
+  display: flex;
+  justify-content: space-between;
+  background: white;
+}
+
+.upper {
+  text-align: center;
+}
+.upper h2 {
+  color: #4F46E5;
+  font-size: 50px;
+  font-weight: 600;
+}
+
+h4, p {
+  color: #242428;
+}
+
+@media (max-width: 768px) {
+  #three-container {
+    margin: 0;
+  }
+  .p-2 {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #list-of-items {
+    margin: 0;
+  }
+}/*# sourceMappingURL=taskApp.css.map */
