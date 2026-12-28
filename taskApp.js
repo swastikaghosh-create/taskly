@@ -8,8 +8,7 @@ let dateInput = document.getElementById("taskDueDate");
 
 let tasks = document.getElementById("tasks");
 
-// let priority=document.getElementById("priority").children.checked===true;
-// console.log(document.getElementById("priority").children)
+
 
 
 
@@ -69,11 +68,11 @@ let acceptData = () => {
 
 
     let list="done"
-    if (document.getElementById('done').checked) {
+    if (document.getElementById('done').selected) {
         list="done";
-    } else if (document.getElementById('todo').checked) {
+    } else if (document.getElementById('todo').selected) {
        list="todo"
-    } else if (document.getElementById('inprogress').checked) {
+    } else if (document.getElementById('inprogress').selected) {
         list="inprogress";
     }
 
@@ -97,9 +96,7 @@ createTasks();
 let createTasks = () => {
     todo_tasks.innerHTML = "";
 
-    // if(${x.list}=="done"){
-
-    // }
+    
     data.map((x, y) => {
         return (todo_tasks.innerHTML += `
     <div class="col" id=${y}>  
@@ -163,10 +160,10 @@ let deleteTask = (e) => {
 
 
 
-// (() => {
-//   data = JSON.parse(localStorage.getItem("data")) || [];
-//   console.log(data);
-//   createTasks();
-// })();
+(() => {
+  data = JSON.parse(localStorage.getItem("data")) || [];
+  console.log(data);
+  createTasks();
+})();
 
 
