@@ -40,63 +40,65 @@ let formValidation = () => {
         // (() => {
         //     add.setAttribute("data-bs-dismiss", "");
         // })();
+
     }
 };
+
 
 let data = [];
 
 let acceptData = () => {
-    
 
-    let priorityVal=1;
+
+    let priorityVal = 1;
     let theme;
 
     if (document.getElementById('low').checked) {
-        
-        priorityVal="Low";
-        theme="theme-success";
+
+        priorityVal = "Low";
+        theme = "theme-success";
     } else if (document.getElementById('med').checked) {
-       
-        priorityVal="Medium";
-        theme="theme-warning";
+
+        priorityVal = "Medium";
+        theme = "theme-warning";
     } else if (document.getElementById('high').checked) {
-        
-        priorityVal="High";
-        theme="theme-danger";
+
+        priorityVal = "High";
+        theme = "theme-danger";
     }
 
 
 
-    let list="done"
+    let list = "done"
     if (document.getElementById('done').selected) {
-        list="done";
+        list = "done";
     } else if (document.getElementById('todo').selected) {
-       list="todo"
+        list = "todo"
     } else if (document.getElementById('inprogress').selected) {
-        list="inprogress";
+        list = "inprogress";
     }
 
-    
 
-data.push({
-    text: textInput.value,
-    date: dateInput.value,
-    description: desc.value,
-    priorVal:priorityVal,
-    theme:theme,
-    list:list,
-});
 
-localStorage.setItem("data", JSON.stringify(data));
-console.log(data);
+    data.push({
+        text: textInput.value,
+        date: dateInput.value,
+        description: desc.value,
+        priorVal: priorityVal,
+        theme: theme,
+        list: list,
+    });
 
-createTasks();
+    localStorage.setItem("data", JSON.stringify(data));
+    console.log(data);
+
+    createTasks();
 };
 
 let createTasks = () => {
     todo_tasks.innerHTML = "";
 
-    
+
     data.map((x, y) => {
         return (todo_tasks.innerHTML += `
     <div class="col" id=${y}>  
@@ -110,13 +112,13 @@ let createTasks = () => {
                 <div class="card-footer">
                             <small class="fg-2">${x.date}</small>
                             <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
-                                data-bs-target="#Dialog1">
+                                data-bs-target="#Dialog${y}">
                                 Delete
                             </button>
 
-                            <dialog class="dialog" id="Dialog1" aria-labelledby="DialogLabel1">
+                            <dialog class="dialog" id="Dialog${y}" aria-labelledby="DialogLabel${y}">
                                 <div class="dialog-header">
-                                    <h1 class="dialog-title" id="DialogLabel1">Delete Task?</h1>
+                                    <h1 class="dialog-title" id="DialogLabel${y}">Delete Task?</h1>
                                     <button type="button" class="btn-close" data-bs-dismiss="dialog"
                                         aria-label="Close"></button>
                                 </div>
@@ -126,7 +128,7 @@ let createTasks = () => {
                                 <div class="dialog-footer">
                                     <button type="button" class="btn-solid theme-secondary"
                                         data-bs-dismiss="dialog">Keep it</button>
-                                    <button type="button" class="btn-solid theme-danger" onClick ="deleteTask(this);createTasks()">Delete</button>
+                                    <button type="button" class="btn-solid theme-danger" onClick ="deleteTask(${y});createTasks()">Delete</button>
                                 </div>
                             </dialog>
                 </div>
@@ -147,23 +149,23 @@ let resetForm = () => {
 
 
 let deleteTask = (e) => {
-    e.parentElement.parentElement.parentElement.parentElement.remove();
+    let ele = document.getElementById(e);
 
-        // console.log(e.parentElement.parentElement)
+    console.log(e)
+    console.log(ele)
 
-    data.splice(e.parentElement.parentElement.parentElement.id, 1);
+    
 
-    localStorage.setItem("data", JSON.stringify(data));
-
-    console.log(data);
+    data.splice(e,1)
+    ele.remove();
 };
 
 
 
 (() => {
-  data = JSON.parse(localStorage.getItem("data")) || [];
-  console.log(data);
-  createTasks();
+    data = JSON.parse(localStorage.getItem("data")) || [];
+    console.log(data);
+    createTasks();
 })();
 
 
