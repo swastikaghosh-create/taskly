@@ -3,6 +3,7 @@ html{
 }
 
 body{
+    max-width: 1440px;
     background-color: #F4F5FA;
     color: black;
    
@@ -51,7 +52,9 @@ nav{
 h4,p{
     color: #242428;
 }
-
+#msg {
+  color: red;
+}
 
 
 

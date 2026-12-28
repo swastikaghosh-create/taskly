@@ -48,11 +48,11 @@
                             aria-labelledby="slideDownDialogLabel">
                             <form id="addTaskForm" class="needs-validation" novalidate>
                                 <div class="dialog-header">
-                                    <h1 class="dialog-title fs-5" id="addtaskLabel">New Task</h1>
+                                    <h1 class="dialog-title fs-5" id="addtaskLabel" >New Task</h1>
                                     <button type="button" class="btn-close" data-bs-dismiss="dialog"
                                         aria-label="Close"></button>
                                 </div>
-
+                                
                                 <div class="dialog-body text-start">
 
                                     <div class="mb-3">
@@ -60,6 +60,7 @@
                                         <input type="text" class="form-control" id="taskTitle"
                                             placeholder="What needs to be done?" required>
                                         <div class="invalid-feedback">Please enter a task title.</div>
+                                        <div id="msg"></div>
                                     </div>
 
 
@@ -73,9 +74,9 @@
                                         <div class="col-md-6">
                                             <label for="taskPriority" class="form-label">List</label>
                                             <select class="form-select" id="taskPriority">
-                                                <option value="Done">Done</option>
-                                                <option value="To-do" selected>To do</option>
-                                                <option value="In-progress">In progress</option>
+                                                <option value="Done" id="done">Done</option>
+                                                <option value="To-do" selected id="todo">To do</option>
+                                                <option value="In-progress" id="inprogress">In progress</option>
                                             </select>
                                         </div>
 
@@ -92,15 +93,15 @@
                                         <div class="btn-group" id="priority" role="group"
                                             aria-label="Basic radio toggle button group">
                                             <label class="btn-check btn-outline theme-success">
-                                                <input type="radio" name="btnradio" autocomplete="off" checked>
+                                                <input type="radio" name="btnradio" autocomplete="off"  id="low">
                                                 Low
                                             </label>
                                             <label class="btn-check btn-outline theme-warning">
-                                                <input type="radio" name="btnradio" autocomplete="off">
+                                                <input type="radio" name="btnradio" autocomplete="off" checked id="med">
                                                 Medium
                                             </label>
                                             <label class="btn-check btn-outline theme-danger">
-                                                <input type="radio" name="btnradio" autocomplete="off">
+                                                <input type="radio" name="btnradio" autocomplete="off" id="high">
                                                 High
                                             </label>
                                         </div>  
@@ -115,9 +116,10 @@
                                 </div>
 
                                 <div class="dialog-footer">
+
                                     <button type="button" class="btn-solid theme-secondary"
                                         data-close-dialog>Cancel</button>
-                                    <button type="submit" class="btn-solid theme-primary">Add Task</button>
+                                    <button type="submit" class="btn-solid theme-primary" id="addtask">Add Task</button>
                                 </div>
 
                             </form>
@@ -136,7 +138,7 @@
 
     <h2 class="ms-10 me-10" style="color: black;">Website Launch</h2>
     <small class="ms-10 me-10">8 Tasks acrosss 3 Lists</small>
-    <div class="row row-cols-1 ms-10 me-10 mb-10 md:row-cols-3 g-4" id="three-container">
+    <div class="row row-cols-1 ms-10 me-10 mb-10 max-w-100 md:row-cols-3 g-4" id="three-container">
         <div class="col">
             <div class="card upper" style="background-color: white;">
                 <div class="card-body">
@@ -171,9 +173,9 @@
             
                 <h2>To Do <span class="badge theme-secondary">3</span></h2>
             
-            <div class="row row-cols-1 md:row-cols-1 g-4">
-                <div class="col">
-                    <div class="card h-100">
+            <div class="row row-cols-1 md:row-cols-1 g-4" id="todo_tasks">
+                <div class="col" >
+                    <div class="card h-100" >
                         <div class="card-body">
                             <h4 class="card-title lower">Write the Homepage Copy <span
                                     class="badge theme-danger">High</span></h4>
@@ -466,6 +468,8 @@
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous">
     </script>
+
+    <script src="taskApp.js"></script>
 </body>
 
 </html>
