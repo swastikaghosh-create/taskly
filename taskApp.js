@@ -5,15 +5,27 @@ let desc = document.getElementById("taskDesc");
 
 let dateInput = document.getElementById("taskDueDate");
 
+dateInput.min = new Date().toISOString().split("T")[0];
+// console.log(".....",new Date().toISOString().split("T"))
+
+
 
 let tasks = document.getElementById("tasks");
 
+let frmClsBtn = document.getElementById("formCloseButton");
 
-
-
+let addtask = document.getElementById("addtask");
 
 let msg = document.getElementById("msg");
 let add = document.getElementById("addtask");
+
+
+
+
+frmClsBtn.addEventListener("click", function () {
+    resetForm();
+
+});
 
 
 
@@ -33,92 +45,137 @@ let formValidation = () => {
         msg.innerHTML = "";
         acceptData();
 
-
-        // add.setAttribute("data-bs-dismiss", "modal");
-        // add.click();
-
-        // (() => {
-        //     add.setAttribute("data-bs-dismiss", "");
-        // })();
-
     }
 };
 
 
-let data = [];
+let getFormMeta = () => {
+    let priorityVal = "Low";
+    let theme = "theme-success";
 
-let acceptData = () => {
-
-
-    let priorityVal = 1;
-    let theme;
-
-    if (document.getElementById('low').checked) {
-
-        priorityVal = "Low";
-        theme = "theme-success";
-    } else if (document.getElementById('med').checked) {
-
+    if (document.getElementById("med").checked) {
         priorityVal = "Medium";
         theme = "theme-warning";
-    } else if (document.getElementById('high').checked) {
-
+    } else if (document.getElementById("high").checked) {
         priorityVal = "High";
         theme = "theme-danger";
     }
 
-
-
-    let list = "done"
-    if (document.getElementById('done').selected) {
-        list = "done";
-    } else if (document.getElementById('todo').selected) {
-        list = "todo"
-    } else if (document.getElementById('inprogress').selected) {
+    let list = "done";
+    if (document.getElementById("todo").selected) {
+        list = "todo";
+    } else if (document.getElementById("inprogress").selected) {
         list = "inprogress";
     }
 
+    return { priorityVal, theme, list };
+};
+
+let data = [];
+
+let editId = null;
 
 
-    data.push({
-        text: textInput.value,
-        date: dateInput.value,
-        description: desc.value,
-        priorVal: priorityVal,
-        theme: theme,
-        list: list,
-    });
+let acceptData = () => {
+    const { priorityVal, theme, list } = getFormMeta();
+
+    if (editId !== null) {
+        
+        data = data.map((task) =>
+            task.uniqid === editId
+                ? {
+                      ...task,
+                      text: textInput.value,
+                      date: dateInput.value,
+                      description: desc.value,
+                      priorVal: priorityVal,
+                      theme: theme,
+                      list: list,
+                  }
+                : task
+        );
+        editId = null; 
+    } else {
+        data.push({
+            uniqid: "id" + new Date().getTime(),
+            text: textInput.value,
+            date: dateInput.value,
+            description: desc.value,
+            priorVal: priorityVal,
+            theme: theme,
+            list: list,
+        });
+    }
 
     localStorage.setItem("data", JSON.stringify(data));
-    console.log(data);
-
     createTasks();
 };
 
 let createTasks = () => {
     todo_tasks.innerHTML = "";
 
+    let todo_item = data.filter(fil => fil.list == "todo");
+    console.log("items:", todo_item)
+    renderfunc(todo_item, todo_tasks);
+    document.getElementById("three-containerTodo").textContent = todo_item.length;
+    document.getElementById("list-of-itemsTodo").textContent = todo_item.length;
 
-    data.map((x, y) => {
-        return (todo_tasks.innerHTML += `
-    <div class="col" id=${y}>  
+
+
+
+    inprogress_tasks.innerHTML = "";
+
+    let inprogress_item = data.filter(fil => fil.list == "inprogress");
+    console.log("items:", inprogress_item)
+    renderfunc(inprogress_item, inprogress_tasks);
+    document.getElementById("three-containerInpro").textContent = inprogress_item.length;
+    document.getElementById("list-of-itemsInpro").textContent = inprogress_item.length;
+
+
+    done_tasks.innerHTML = "";
+
+    let done_item = data.filter(fil => fil.list == "done");
+    console.log("items:", done_item);
+    renderfunc(done_item, done_tasks);
+    document.getElementById("three-containerDone").textContent = done_item.length;
+    document.getElementById("list-of-itemsDone").textContent = done_item.length;
+
+
+    document.getElementById("taskcountTotal").textContent = data.length + " Tasks acrosss 3 Lists";
+
+
+
+};
+
+let renderfunc = (items, name) => {
+    // console.log("rendering...")
+    items.map((x, y) => {
+        return (name.innerHTML += `
+    <div class="col" id=${x.uniqid}>  
             <div class="card h-100" id="tasks">
                 <div class="card-body">
-                            <h4 class="card-title lower">${x.text} 
+                        <div id="title-div">
+                            <h4 class="card-title lower">${x.text} </h4>
                             <span class="badge ${x.theme}">${x.priorVal}</span>
-                                    </h4>
+                        </div>
                             <p class="card-text">${x.description}</p>
+                        
                 </div>
                 <div class="card-footer">
                             <small class="fg-2">${x.date}</small>
+                            <div>
+                            
+                            <button class="btn-outline theme-warning" onClick= "editTask(${x.uniqid})" data-bs-toggle="dialog" data-bs-target="#slideDownDialog" class="fas fa-edit">Edit</button>
+
                             <button type="button" class="btn-outline theme-danger" data-bs-toggle="dialog"
-                                data-bs-target="#Dialog${y}">
+                                data-bs-target="#Dialog${x.uniqid}">
                                 Delete
                             </button>
+                            </div>
 
-                            <dialog class="dialog" id="Dialog${y}" aria-labelledby="DialogLabel${y}">
+                            <dialog class="dialog" id="Dialog${x.uniqid}" aria-labelledby="DialogLabel${x.uniqid}">
                                 <div class="dialog-header">
-                                    <h1 class="dialog-title" id="DialogLabel${y}">Delete Task?</h1>
+                                    <h1 class="dialog-title" id="DialogLabel${x.uniqid}">Delete Task?</h1>
                                     <button type="button" class="btn-close" data-bs-dismiss="dialog"
                                         aria-label="Close"></button>
                                 </div>
@@ -128,7 +185,7 @@ let createTasks = () => {
                                 <div class="dialog-footer">
                                     <button type="button" class="btn-solid theme-secondary"
                                         data-bs-dismiss="dialog">Keep it</button>
-                                    <button type="button" class="btn-solid theme-danger" onClick ="deleteTask(${y});createTasks()">Delete</button>
+                                    <button type="button" class="btn-solid theme-danger" onClick ="deleteTask(${x.uniqid});createTasks()">Delete</button>
                                 </div>
                             </dialog>
                 </div>
@@ -137,27 +194,55 @@ let createTasks = () => {
     `);
 
     });
-
     resetForm();
-};
+}
 
 let resetForm = () => {
     textInput.value = "";
     dateInput.value = "";
     desc.value = "";
+
 };
 
 
-let deleteTask = (e) => {
-    let ele = document.getElementById(e);
+let deleteTask = (uid) => {
+    let ele = document.getElementById(uid.id);
+    // console.log(ele)
 
-    console.log(e)
-    console.log(ele)
+    console.log(uid)
 
-    
+    for (let i = 0; i < data.length; i++) {
 
-    data.splice(e,1)
+        if (data[i].uniqid === uid.id) {
+            console.log(data[i].uniqid, uid.id)
+            data.splice(i, 1);
+            break;
+        }
+    }
+
+
+    localStorage.setItem("data", JSON.stringify(data));
     ele.remove();
+};
+
+
+let editTask = (e) => {
+    editId = e.id; 
+    let selectedTask = data.find((task) => task.uniqid === editId);
+
+    textInput.value = selectedTask.text;
+    dateInput.value = selectedTask.date;
+    desc.value = selectedTask.description;
+
+    if (selectedTask.priorVal === "Low") {
+        document.getElementById("low").checked = true;
+    } else if (selectedTask.priorVal === "Medium") {
+        document.getElementById("med").checked = true;
+    } else {
+        document.getElementById("high").checked = true;
+    }
+
+    document.getElementById(selectedTask.list).selected = true;
 };
 
 

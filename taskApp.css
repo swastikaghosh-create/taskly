@@ -54,6 +54,16 @@ h4, p {
   color: red;
 }
 
+#done_tasks .card-text {
+  text-decoration: line-through;
+}
+
+#title-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
 @media (max-width: 768px) {
   #three-container {
     margin: 0;
